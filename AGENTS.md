@@ -1,7 +1,7 @@
 # This tool is a game
 
 Start with https://einesdebutxaca.cat/agents.md: what an eina de butxaca is,
-its files and rules, the tool API, the preview, and how to publish it. This
+its files and rules, the tool API, and how to check and publish it. This
 file says how this kind of tool is built.
 
 Something playful, drawn on a canvas with a game loop. Everything players
