@@ -86,3 +86,6 @@ Tic-tac-toe for two. Two public topic types:
   refers to `start`, a `move`'s `after` to `move` or `join`), so the checker
   can try each rule with references that point at the right type, the wrong
   type and nothing. Mark every such field you add.
+- **`checks.json`** says what this tool means each rule to do: steps it must
+  accept and steps it must refuse (such as a move out of turn). The checker plays them
+  too. Add steps for every operation type you add.
