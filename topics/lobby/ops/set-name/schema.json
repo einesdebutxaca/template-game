@@ -1,0 +1,9 @@
+{
+	"type": "object",
+	"required": ["name"],
+	"examples": [{ "name": "Marta" }],
+	"additionalProperties": false,
+	"properties": {
+		"name": { "type": "string", "minLength": 1, "maxLength": 40 }
+	}
+}

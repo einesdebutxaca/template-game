@@ -5,6 +5,78 @@ https://raw.githubusercontent.com/einesdebutxaca/website/main/agents.md): what a
 its files and rules, the tool API, and how to check and publish it. This
 file says how this kind of tool is built.
 
-Something playful, drawn on a canvas with a game loop. Everything players
-share, moves included, goes through operations in a topic: there are no
-short-lived messages between players yet.
+Something playful, drawn on a canvas. Everything players share, moves
+included, goes through operations in a topic: there are no short-lived
+messages between players yet, so games where players take turns fit best.
+
+## This tool
+
+Rewrite this section for the game you make, and keep it true: it is what the
+next agent reads to change the game without breaking its data.
+
+Tic-tac-toe for two. Two public topic types:
+
+- `topic('lobby')`, one for the whole tool:
+  - `set-name` `{ name }`: the name others see; your latest one counts.
+  - `announce` `{ key }`: a new game, whose operations are in
+    `topic('game', key)`. `key` is 16 random hex characters.
+- `topic('game', key)`, one per game:
+  - `start` `{}`: whoever writes it plays X and goes first.
+  - `join` `{ start }`: someone else takes O.
+  - `move` `{ after, cell }`: `cell` is 0–8, left to right and top to
+    bottom. `after` is the move before it, or the join for the first move.
+
+## How it is built
+
+- Plain HTML and CSS, styled in `style.css` with colors as CSS variables,
+  redefined for dark mode. The board is a `<canvas>`.
+- **Signalium** (`lib/signalium.js`) holds state: `signal(value)` for
+  something that changes, such as which game is open, and
+  `reactive(() => …)` for what is worked out from signals.
+- `lib/logs.js` exports `ops(topicId)`: a reactive function returning every
+  operation of a topic, from all authors, in an order that is the same on
+  every device, built on the tool API's `subscribeLogs`. Derive what the
+  screen shows from it; never keep a second copy.
+- `lib/ui.js`: `el(tag, className, ...children)` builds DOM nodes (strings
+  become text, never markup), and `drawWhenChanged(compute, draw)` calls
+  `draw` now and whenever `compute`'s result changes.
+- Never edit the files in `lib/` other than adding your own.
+
+## Shape of `app.js`
+
+1. Get `me()` and the lobby with `topic('lobby')`.
+2. Follow every announced game: `topic('game', key)` and `ops()` of each.
+3. `play(gameOps)` works out how a game stands from its operations, in
+   order: the board, whose turn it is, the winner.
+4. `drawWhenChanged` shows the lobby, or the open game and its canvas.
+5. Taps call `write`, which calls `createOperation` and shows a toast if it
+   fails, and nothing else: the board changes when the move comes back
+   through the log.
+
+## Patterns this template shows, to reuse
+
+- **A topic per game.** Each game's operations live in its own topic, and
+  the lobby only announces the key. A rule's `ctx.get` reaches only
+  operations in the same topic, so everything a rule must check against
+  (the start, the join, the earlier moves) has to be in the game's topic.
+- **Turns as a chain.** Each move names the one before it in `after`. The
+  rule walks back the chain with `ctx.get` to rebuild the board, and refuses
+  a move out of turn, on a taken cell, or after someone has won
+  (`topics/game/ops/move/validate.js`). Rules cannot import, so what they
+  share with `app.js`, such as the winning lines, is written in both.
+- **What rules cannot decide, the app does, the same way everywhere.** A rule
+  cannot tell whether a `start` or `join` is the first of its topic. `play`
+  takes the first in `ops()` order, which is the same on every device, and
+  ignores the rest.
+- **The canvas redraws when the state changes, not every frame.** A
+  `requestAnimationFrame` loop runs only while something moves (here, the
+  newest mark growing in). For a game that moves all the time, run the loop
+  continuously and draw from the latest state.
+- **Sized for the device.** The canvas's pixel size is its CSS size times
+  `devicePixelRatio`, so lines stay sharp, and it is drawn again on resize.
+- **No `prompt()` or `confirm()`.** Tools run sandboxed, where they do
+  nothing: ask with a `<dialog>`, as the name does.
+- **Names**: the app keeps none. A `set-name` operation, a `reactive` map of
+  the latest name per author, and "tu" for whoever `me()` is.
+- **`checks.json`** plays each rule, what it accepts and what it refuses, for
+  both topic types. Add steps for every operation type you add.
