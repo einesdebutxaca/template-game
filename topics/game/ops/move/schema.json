@@ -4,7 +4,7 @@
 	"examples": [{ "after": "a1b2c3", "cell": 4 }],
 	"additionalProperties": false,
 	"properties": {
-		"after": { "type": "string", "minLength": 1, "maxLength": 128 },
+		"after": { "type": "string", "minLength": 1, "maxLength": 128, "refersTo": ["move", "join"] },
 		"cell": { "type": "integer", "minimum": 0, "maximum": 8 }
 	}
 }

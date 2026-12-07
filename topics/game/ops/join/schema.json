@@ -4,6 +4,6 @@
 	"examples": [{ "start": "a1b2c3" }],
 	"additionalProperties": false,
 	"properties": {
-		"start": { "type": "string", "minLength": 1, "maxLength": 128 }
+		"start": { "type": "string", "minLength": 1, "maxLength": 128, "refersTo": "start" }
 	}
 }
