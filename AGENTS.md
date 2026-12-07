@@ -81,5 +81,8 @@ Tic-tac-toe for two. Two public topic types:
   nothing: ask with a `<dialog>`, as the name does.
 - **Names**: the app keeps none. A `set-name` operation, a `reactive` map of
   the latest name per author, and "tu" for whoever `me()` is.
-- **`checks.json`** plays each rule, what it accepts and what it refuses, for
-  both topic types. Add steps for every operation type you add.
+- **References are marked in the schemas**: a field that holds the hash of
+  another operation says which type with `"refersTo"` (a `join`'s `start`
+  refers to `start`, a `move`'s `after` to `move` or `join`), so the checker
+  can try each rule with references that point at the right type, the wrong
+  type and nothing. Mark every such field you add.
