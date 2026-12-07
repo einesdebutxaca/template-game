@@ -5,9 +5,12 @@ https://raw.githubusercontent.com/einesdebutxaca/website/main/agents.md): what a
 its files and rules, the tool API, and how to check and publish it. This
 file says how this kind of tool is built.
 
-Something playful, drawn on a canvas. Everything players share, moves
-included, goes through operations in a topic: there are no short-lived
-messages between players yet, so games where players take turns fit best.
+Something playful, drawn on a canvas. Everything the game must remember,
+moves included, goes through operations in a topic. What only matters live
+between players who both have it open, such as where the other one is
+pointing or a piece being dragged, can be a short-lived message
+(`sendEphemeral` and `onEphemeral`, see "Short-lived messages" in agents.md):
+never stored, so never the only record of a move.
 
 ## This tool
 
