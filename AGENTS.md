@@ -77,8 +77,8 @@ Tic-tac-toe for two. Two public topic types:
   continuously and draw from the latest state.
 - **Sized for the device.** The canvas's pixel size is its CSS size times
   `devicePixelRatio`, so lines stay sharp, and it is drawn again on resize.
-- **No `prompt()` or `confirm()`.** Tools run sandboxed, where they do
-  nothing: ask with a `<dialog>`, as the name does.
+- **No `alert()`, `prompt()` or `confirm()`.** Tools run sandboxed, where
+  they do nothing: ask with a `<dialog>`, as the name does.
 - **Names**: the app keeps none. A `set-name` operation, a `reactive` map of
   the latest name per author, and "tu" for whoever `me()` is.
 - **A rule checks what it refers to**: a `join`'s `start` holds the hash of
