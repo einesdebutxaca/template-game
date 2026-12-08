@@ -81,11 +81,12 @@ Tic-tac-toe for two. Two public topic types:
   nothing: ask with a `<dialog>`, as the name does.
 - **Names**: the app keeps none. A `set-name` operation, a `reactive` map of
   the latest name per author, and "tu" for whoever `me()` is.
-- **References are marked in the schemas**: a field that holds the hash of
-  another operation says which type with `"refersTo"` (a `join`'s `start`
-  refers to `start`, a `move`'s `after` to `move` or `join`), so the checker
-  can try each rule with references that point at the right type, the wrong
-  type and nothing. Mark every such field you add.
-- **`checks.json`** says what this tool means each rule to do: steps it must
-  accept and steps it must refuse (such as a move out of turn). The checker plays them
-  too. Add steps for every operation type you add.
+- **A rule checks what it refers to**: a `join`'s `start` holds the hash of
+  a `start`, a `move`'s `after` that of a `move` or a `join`, so each rule
+  looks it up with `ctx.get` and refuses when it is missing or of another
+  type. The check tries every rule with references to the wrong type and to
+  nothing.
+- **`scenarios.json`** says what this tool means each rule to do: steps it
+  must accept and steps it must refuse (such as a move out of turn). The app
+  plays them before installing the tool, and refuses it if one goes the
+  other way. Add steps for every operation type you add.
